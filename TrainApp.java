@@ -1,15 +1,28 @@
+import java.util.Arrays;
 import java.util.Scanner;
 
 public class TrainConsistManagementApp {
 
-    // Method to perform Linear Search
-    public static boolean linearSearch(String[] bogieIds, String key) {
-        for (int i = 0; i < bogieIds.length; i++) {
-            if (bogieIds[i].equals(key)) {  // String comparison using equals()
-                return true; // Match found
+    // Method to perform Binary Search
+    public static boolean binarySearch(String[] bogieIds, String key) {
+        int low = 0;
+        int high = bogieIds.length - 1;
+
+        while (low <= high) {
+            int mid = low + (high - low) / 2;
+
+            int comparison = bogieIds[mid].compareTo(key);
+
+            if (comparison == 0) {
+                return true; // Found
+            } else if (comparison < 0) {
+                low = mid + 1; // Search right half
+            } else {
+                high = mid - 1; // Search left half
             }
         }
-        return false; // No match found
+
+        return false; // Not found
     }
 
     public static void main(String[] args) {
@@ -26,13 +39,19 @@ public class TrainConsistManagementApp {
             bogieIds[i] = scanner.nextLine();
         }
 
+        // Ensure sorted input (important for Binary Search)
+        Arrays.sort(bogieIds);
+
+        System.out.println("Sorted Bogie IDs:");
+        System.out.println(Arrays.toString(bogieIds));
+
         System.out.print("Enter bogie ID to search: ");
         String searchKey = scanner.nextLine();
 
-        boolean found = linearSearch(bogieIds, searchKey);
+        boolean found = binarySearch(bogieIds, searchKey);
 
         if (found) {
-            System.out.println("Bogie ID found in the consist.");
+            System.out.println("Bogie ID found using Binary Search.");
         } else {
             System.out.println("Bogie ID NOT found.");
         }
