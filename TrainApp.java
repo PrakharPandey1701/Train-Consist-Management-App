@@ -1,28 +1,23 @@
-import java.util.Arrays;
 import java.util.Scanner;
 
 public class TrainConsistManagementApp {
 
-    // Method to perform Binary Search
-    public static boolean binarySearch(String[] bogieIds, String key) {
-        int low = 0;
-        int high = bogieIds.length - 1;
+    // Method to perform search with validation
+    public static boolean searchBogie(String[] bogieIds, String key) {
 
-        while (low <= high) {
-            int mid = low + (high - low) / 2;
+        // 🔴 Fail-Fast Validation
+        if (bogieIds == null || bogieIds.length == 0) {
+            throw new IllegalStateException("Cannot perform search: No bogies available in the train.");
+        }
 
-            int comparison = bogieIds[mid].compareTo(key);
-
-            if (comparison == 0) {
-                return true; // Found
-            } else if (comparison < 0) {
-                low = mid + 1; // Search right half
-            } else {
-                high = mid - 1; // Search left half
+        // Linear Search (can reuse UC18 logic)
+        for (String id : bogieIds) {
+            if (id.equals(key)) {
+                return true;
             }
         }
 
-        return false; // Not found
+        return false;
     }
 
     public static void main(String[] args) {
@@ -34,26 +29,28 @@ public class TrainConsistManagementApp {
 
         String[] bogieIds = new String[n];
 
-        System.out.println("Enter bogie IDs:");
-        for (int i = 0; i < n; i++) {
-            bogieIds[i] = scanner.nextLine();
+        if (n > 0) {
+            System.out.println("Enter bogie IDs:");
+            for (int i = 0; i < n; i++) {
+                bogieIds[i] = scanner.nextLine();
+            }
         }
-
-        // Ensure sorted input (important for Binary Search)
-        Arrays.sort(bogieIds);
-
-        System.out.println("Sorted Bogie IDs:");
-        System.out.println(Arrays.toString(bogieIds));
 
         System.out.print("Enter bogie ID to search: ");
         String searchKey = scanner.nextLine();
 
-        boolean found = binarySearch(bogieIds, searchKey);
+        try {
+            boolean found = searchBogie(bogieIds, searchKey);
 
-        if (found) {
-            System.out.println("Bogie ID found using Binary Search.");
-        } else {
-            System.out.println("Bogie ID NOT found.");
+            if (found) {
+                System.out.println("Bogie ID found.");
+            } else {
+                System.out.println("Bogie ID NOT found.");
+            }
+
+        } catch (IllegalStateException e) {
+            // Meaningful error message to user
+            System.out.println("Error: " + e.getMessage());
         }
 
         scanner.close();
