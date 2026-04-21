@@ -1,7 +1,16 @@
-import java.util.Arrays;
 import java.util.Scanner;
 
 public class TrainConsistManagementApp {
+
+    // Method to perform Linear Search
+    public static boolean linearSearch(String[] bogieIds, String key) {
+        for (int i = 0; i < bogieIds.length; i++) {
+            if (bogieIds[i].equals(key)) {  // String comparison using equals()
+                return true; // Match found
+            }
+        }
+        return false; // No match found
+    }
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
@@ -10,21 +19,23 @@ public class TrainConsistManagementApp {
         int n = scanner.nextInt();
         scanner.nextLine(); // consume newline
 
-        String[] bogieNames = new String[n];
+        String[] bogieIds = new String[n];
 
-        System.out.println("Enter bogie type names:");
+        System.out.println("Enter bogie IDs:");
         for (int i = 0; i < n; i++) {
-            bogieNames[i] = scanner.nextLine();
+            bogieIds[i] = scanner.nextLine();
         }
 
-        System.out.println("Before Sorting:");
-        System.out.println(Arrays.toString(bogieNames));
+        System.out.print("Enter bogie ID to search: ");
+        String searchKey = scanner.nextLine();
 
-        // Using built-in sorting
-        Arrays.sort(bogieNames);
+        boolean found = linearSearch(bogieIds, searchKey);
 
-        System.out.println("After Sorting (Alphabetical Order):");
-        System.out.println(Arrays.toString(bogieNames));
+        if (found) {
+            System.out.println("Bogie ID found in the consist.");
+        } else {
+            System.out.println("Bogie ID NOT found.");
+        }
 
         scanner.close();
     }
