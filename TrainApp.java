@@ -1,37 +1,38 @@
 import java.util.LinkedList;
 
 public class TrainApp {
+
     public static void main(String[] args) {
-        // Step 1: Create a LinkedList for the consist (Models real train chaining)
-        LinkedList<String> trainConsist = new LinkedList<>();
 
-        // Step 2: Add initial bogies in order
-        trainConsist.add("Engine");
-        trainConsist.add("Sleeper");
-        trainConsist.add("AC Coach");
-        trainConsist.add("Cargo");
-        trainConsist.add("Guard");
+        System.out.println("=== Train Consist Management App ===");
 
-        System.out.println("Initial Train Formation: " + trainConsist);
+        // Create LinkedList for train consist
+        LinkedList<String> train = new LinkedList<>();
 
-        // Step 3: Insert a Pantry Car at position 2 (index-based insertion)
-        // Position 2 usually sits between passenger coaches
-        trainConsist.add(2, "Pantry Car");
-        System.out.println("Updated Formation (Pantry Added): " + trainConsist);
+        // Add bogies
+        train.add("Engine");
+        train.add("Sleeper");
+        train.add("AC");
+        train.add("Cargo");
+        train.add("Guard");
 
-        // Step 4: Remove the first and last bogie
-        // Simulates unlinking the Engine at the station or removing the Guard coach
-        String removedHead = trainConsist.removeFirst();
-        String removedTail = trainConsist.removeLast();
+        System.out.println("Initial Train Consist:");
+        System.out.println(train);
 
-        System.out.println("Maintenance: Decoupled " + removedHead + " and " + removedTail);
+        // Insert Pantry Car at position 2
+        train.add(2, "Pantry");
 
-        // Step 5: Display the final ordered train consist
-        System.out.println("\n--- Final Ordered Train Consist ---");
-        int sequence = 1;
-        for (String bogie : trainConsist) {
-            System.out.println("Bogie " + sequence + ": " + bogie);
-            sequence++;
-        }
+        System.out.println("After adding Pantry Car at position 2:");
+        System.out.println(train);
+
+        // Remove first and last bogie
+        train.removeFirst();
+        train.removeLast();
+
+        System.out.println("After removing first and last bogie:");
+        System.out.println(train);
+
+        System.out.println("Final Train Consist:");
+        System.out.println(train);
     }
 }
