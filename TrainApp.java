@@ -1,15 +1,16 @@
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 import java.util.stream.Collectors;
 
-// Reusing Bogie class from UC7
+// Reusing Bogie class with type
 class Bogie {
     String name;
     int capacity;
+    String type; // Passenger or Goods
 
-    public Bogie(String name, int capacity) {
+    public Bogie(String name, int capacity, String type) {
         this.name = name;
         this.capacity = capacity;
+        this.type = type;
     }
 
     @Override
@@ -26,25 +27,28 @@ public class TrainApp {
 
         // Create bogie list
         List<Bogie> bogies = new ArrayList<>();
-        bogies.add(new Bogie("Sleeper", 72));
-        bogies.add(new Bogie("AC Chair", 56));
-        bogies.add(new Bogie("First Class", 40));
-        bogies.add(new Bogie("Luxury", 80));
 
-        // Filter bogies with capacity > 60
-        List<Bogie> filteredBogies = bogies.stream()
-                .filter(b -> b.capacity > 60)
-                .collect(Collectors.toList());
+        bogies.add(new Bogie("Sleeper", 72, "Passenger"));
+        bogies.add(new Bogie("AC Chair", 56, "Passenger"));
+        bogies.add(new Bogie("First Class", 40, "Passenger"));
+        bogies.add(new Bogie("Cargo Rectangular", 100, "Goods"));
+        bogies.add(new Bogie("Cargo Cylindrical", 120, "Goods"));
+        bogies.add(new Bogie("Sleeper", 72, "Passenger")); // duplicate type
 
-        // Display filtered bogies
-        System.out.println("Bogies with capacity > 60:");
-        for (Bogie b : filteredBogies) {
-            System.out.println(b);
+        // Group bogies by type
+        Map<String, List<Bogie>> groupedBogies = bogies.stream()
+                .collect(Collectors.groupingBy(b -> b.type));
+
+        // Display grouped result
+        System.out.println("Grouped Bogies by Type:");
+
+        for (Map.Entry<String, List<Bogie>> entry : groupedBogies.entrySet()) {
+            System.out.println("\n" + entry.getKey() + " Bogies:");
+            for (Bogie b : entry.getValue()) {
+                System.out.println("  " + b);
+            }
         }
 
-        System.out.println("\nOriginal list remains unchanged:");
-        System.out.println(bogies);
-
-        System.out.println("Program continues...");
+        System.out.println("\nProgram continues...");
     }
 }
