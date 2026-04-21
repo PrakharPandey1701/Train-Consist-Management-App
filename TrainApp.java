@@ -1,11 +1,10 @@
 import java.util.*;
-import java.util.stream.Collectors;
 
-// Reusing Bogie class with type
+// Reusing Bogie class
 class Bogie {
     String name;
     int capacity;
-    String type; // Passenger or Goods
+    String type;
 
     public Bogie(String name, int capacity, String type) {
         this.name = name;
@@ -27,28 +26,18 @@ public class TrainApp {
 
         // Create bogie list
         List<Bogie> bogies = new ArrayList<>();
-
         bogies.add(new Bogie("Sleeper", 72, "Passenger"));
         bogies.add(new Bogie("AC Chair", 56, "Passenger"));
         bogies.add(new Bogie("First Class", 40, "Passenger"));
-        bogies.add(new Bogie("Cargo Rectangular", 100, "Goods"));
-        bogies.add(new Bogie("Cargo Cylindrical", 120, "Goods"));
-        bogies.add(new Bogie("Sleeper", 72, "Passenger")); // duplicate type
 
-        // Group bogies by type
-        Map<String, List<Bogie>> groupedBogies = bogies.stream()
-                .collect(Collectors.groupingBy(b -> b.type));
+        // Stream aggregation
+        int totalSeats = bogies.stream()
+                .map(b -> b.capacity)      // extract capacity
+                .reduce(0, Integer::sum); // sum all values
 
-        // Display grouped result
-        System.out.println("Grouped Bogies by Type:");
+        // Display result
+        System.out.println("Total Seating Capacity: " + totalSeats);
 
-        for (Map.Entry<String, List<Bogie>> entry : groupedBogies.entrySet()) {
-            System.out.println("\n" + entry.getKey() + " Bogies:");
-            for (Bogie b : entry.getValue()) {
-                System.out.println("  " + b);
-            }
-        }
-
-        System.out.println("\nProgram continues...");
+        System.out.println("Program continues...");
     }
 }
