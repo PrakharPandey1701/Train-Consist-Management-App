@@ -1,62 +1,30 @@
+import java.util.Arrays;
 import java.util.Scanner;
 
 public class TrainConsistManagementApp {
 
-    // Method to perform Bubble Sort
-    public static void bubbleSort(int[] capacities) {
-        int n = capacities.length;
-        
-        for (int i = 0; i < n - 1; i++) {
-            // Track if any swap happens (optimization)
-            boolean swapped = false;
-
-            for (int j = 0; j < n - 1 - i; j++) {
-                if (capacities[j] > capacities[j + 1]) {
-                    // Swap logic
-                    int temp = capacities[j];
-                    capacities[j] = capacities[j + 1];
-                    capacities[j + 1] = temp;
-
-                    swapped = true;
-                }
-            }
-
-            // If no swaps happened, array is already sorted
-            if (!swapped) {
-                break;
-            }
-        }
-    }
-
-    // Method to display array
-    public static void display(int[] capacities) {
-        for (int cap : capacities) {
-            System.out.print(cap + " ");
-        }
-        System.out.println();
-    }
-
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        System.out.print("Enter number of passenger bogies: ");
+        System.out.print("Enter number of bogies: ");
         int n = scanner.nextInt();
+        scanner.nextLine(); // consume newline
 
-        int[] capacities = new int[n];
+        String[] bogieNames = new String[n];
 
-        System.out.println("Enter capacities of passenger bogies:");
+        System.out.println("Enter bogie type names:");
         for (int i = 0; i < n; i++) {
-            capacities[i] = scanner.nextInt();
+            bogieNames[i] = scanner.nextLine();
         }
 
         System.out.println("Before Sorting:");
-        display(capacities);
+        System.out.println(Arrays.toString(bogieNames));
 
-        // Apply Bubble Sort
-        bubbleSort(capacities);
+        // Using built-in sorting
+        Arrays.sort(bogieNames);
 
-        System.out.println("After Sorting (Ascending Order):");
-        display(capacities);
+        System.out.println("After Sorting (Alphabetical Order):");
+        System.out.println(Arrays.toString(bogieNames));
 
         scanner.close();
     }
